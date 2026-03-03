@@ -11,7 +11,8 @@
 /* Базові налаштування сторінки */
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    margin: 0; padding: 0;
+    margin: 0; 
+    padding: 0;
     background-color: var(--bg-light);
     color: var(--text);
     line-height: 1.6;
@@ -26,11 +27,14 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky; top: 0; z-index: 100;
+    position: sticky; 
+    top: 0; 
+    z-index: 100;
 }
 
 /* Заголовки та відступи секцій */
-h2, .section-header { 
+h2, 
+.section-header { 
     text-align: center; 
     margin-bottom: 20px; 
 }
@@ -58,14 +62,16 @@ nav ul li a {
 }
 
 /* Сітка для карток тренувань та рецептів */
-.workout-grid, .recipes-grid {
+.workout-grid, 
+.recipes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
 }
 
 /* Стиль карток тренувань та їжі */
-.workout-card, .recipe-card {
+.workout-card, 
+.recipe-card {
     background: var(--card-bg);
     padding: 25px;
     border-radius: 15px;
@@ -100,7 +106,10 @@ nav ul li a {
 }
 
 /* Основні кнопки дії */
-.done-btn, .select-meal-btn, .save-btn, .add-btn {
+.done-btn, 
+.select-meal-btn, 
+.save-btn, 
+.add-btn {
     background-color: var(--primary);
     color: white; 
     border: none; 
@@ -157,12 +166,18 @@ select {
     background: var(--bg-light); 
 }
 
-/* Таблиця раціону */
+/* Таблиця раціону та адаптивна обгортка */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
 table { 
     width: 100%; 
     border-collapse: collapse; 
     background: var(--card-bg); 
-    margin-top: 20px; 
 }
 
 th { 
@@ -177,76 +192,7 @@ td {
     border-bottom: 1px solid #ede7f6; 
 }
 
-/* Стилі модального вікна успіху */
-.modal {
-    display: none; 
-    position: fixed; 
-    z-index: 1000; 
-    left: 0; 
-    top: 0;
-    width: 100%; 
-    height: 100%; 
-    background: rgba(0,0,0,0.6);
-    justify-content: center; 
-    align-items: center;
-}
-
-.modal-content {
-    background: var(--card-bg); 
-    padding: 35px; 
-    border-radius: 20px; 
-    text-align: center; 
-    width: 90%; 
-    max-width: 400px; 
-    color: var(--text);
-}
-
-/* Нижня частина сайту (контакти) */
-footer { 
-    background-color: var(--primary); 
-    color: white; 
-    padding: 40px 5%; 
-    text-align: center; 
-    margin-top: 50px; 
-}
-/* Стилізація деталей рецепту */
-details {
-    margin-bottom: 15px;
-    cursor: pointer;
-}
-
-summary {
-    list-style: none; /* Прибирає стандартну стрілочку в Chrome/Safari */
-    color: var(--primary);
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-}
-
-summary::-webkit-details-marker {
-    display: none; /* Прибирає стрілочку в старіших версіях */
-}
-
-summary::before {
-    content: "▶ "; /* Власний маркер */
-    font-size: 0.8rem;
-    margin-right: 5px;
-    transition: 0.2s;
-}
-
-details[open] summary::before {
-    content: "▼ "; /* Зміна маркера при відкритті */
-}
-
-.recipe-details {
-    padding: 10px;
-    background: var(--bg-light);
-    border-radius: 8px;
-    margin-top: 10px;
-    font-size: 0.9rem;
-    text-align: left;
-}
-/* Вміст рецепту (тепер завжди видимий) */
+/* Вміст рецепту */
 .recipe-content {
     padding: 15px; 
     margin-bottom: 20px; 
@@ -256,72 +202,7 @@ details[open] summary::before {
     flex-grow: 1;
 }
 
-/* Контейнери форм та щоденників */
-.progress-box { 
-    display: flex; 
-    gap: 30px; 
-    flex-wrap: wrap; 
-}
-
-.form-container, 
-.history-container, 
-.diet-builder-box {
-    background: var(--card-bg); 
-    padding: 30px; 
-    border-radius: 20px; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-    flex: 1; 
-    min-width: 300px;
-}
-
-/* Поля вводу та випадаючі списки */
-input, 
-select { 
-    padding: 12px; 
-    border: 2px solid #ede7f6; 
-    border-radius: 10px; 
-    margin-bottom: 10px; 
-    width: 100%; 
-    box-sizing: border-box; 
-    background: var(--white); 
-    color: var(--text); 
-}
-
-/* Елементи списку історії */
-#history-list { 
-    list-style: none; 
-    padding: 0; 
-}
-
-.history-item { 
-    padding: 12px; 
-    margin-bottom: 10px; 
-    border-radius: 10px; 
-    border-left: 5px solid var(--accent); 
-    background: var(--bg-light); 
-}
-
-/* Таблиця раціону */
-table { 
-    width: 100%; 
-    border-collapse: collapse; 
-    background: var(--card-bg); 
-    margin-top: 20px; 
-}
-
-th { 
-    background-color: var(--primary); 
-    color: white; 
-    padding: 15px; 
-    text-align: left; 
-}
-
-td { 
-    padding: 15px; 
-    border-bottom: 1px solid #ede7f6; 
-}
-
-/* Стилі модального вікна успіху */
+/* Стилі модального вікна */
 .modal {
     display: none; 
     position: fixed; 
@@ -345,11 +226,38 @@ td {
     color: var(--text);
 }
 
-/* Нижня частина сайту (контакти) */
+/* Нижня частина сайту (футер) */
 footer { 
     background-color: var(--primary); 
     color: white; 
     padding: 40px 5%; 
     text-align: center; 
     margin-top: 50px; 
+}
+
+/* Адаптація під мобільні пристрої та планшети */
+@media (max-width: 480px) {
+    .section-padding {
+        padding: 20px 4%;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .workout-grid, 
+    .recipes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    nav ul li {
+        margin: 0 10px;
+    }
 }
