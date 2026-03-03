@@ -19,7 +19,7 @@ body {
     transition: 0.3s ease;
 }
 
-/* Шапка сайту та закріплення зверху */
+/* Шапка сайту */
 header {
     background-color: var(--primary);
     color: var(--white);
@@ -27,20 +27,9 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky; 
+    position: relative;
     top: 0; 
     z-index: 100;
-}
-
-/* Заголовки та відступи секцій */
-h2, 
-.section-header { 
-    text-align: center; 
-    margin-bottom: 20px; 
-}
-
-.section-padding { 
-    padding: 40px 5%; 
 }
 
 /* Навігаційне меню */
@@ -59,35 +48,48 @@ nav ul li a {
     color: white; 
     text-decoration: none; 
     font-weight: bold; 
+    transition: 0.3s;
 }
 
-/* Сітка для карток тренувань та рецептів */
-.workout-grid, 
-.recipes-grid {
+/* Ефект для посилань у меню */
+nav ul li a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Заголовки та відступи секцій */
+h2, .section-header { 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+
+.section-padding { 
+    padding: 40px 5%; 
+}
+
+/* Сітка для карток */
+.workout-grid, .recipes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
 }
 
-/* Стиль карток тренувань та їжі */
-.workout-card, 
-.recipe-card {
+/* Стиль карток */
+.workout-card, .recipe-card {
     background: var(--card-bg);
     padding: 25px;
     border-radius: 15px;
     box-shadow: 0 4px 12px rgba(74, 20, 140, 0.1);
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s;
+    transition: transform 0.3s ease;
 }
 
-/* Опис вправи всередині картки */
-.exercise-description {
-    flex-grow: 1; 
-    margin-bottom: 15px;
+.workout-card:hover, .recipe-card:hover {
+    transform: translateY(-5px);
 }
 
-/* Адаптивний контейнер для відео YouTube */
+/* Відео YouTube */
 .video-container {
     position: relative; 
     padding-bottom: 56.25%; 
@@ -105,11 +107,8 @@ nav ul li a {
     border-radius: 10px;
 }
 
-/* Основні кнопки дії */
-.done-btn, 
-.select-meal-btn, 
-.save-btn, 
-.add-btn {
+/* Кнопки дії */
+.done-btn, .select-meal-btn, .save-btn, .add-btn {
     background-color: var(--primary);
     color: white; 
     border: none; 
@@ -121,16 +120,20 @@ nav ul li a {
     margin-top: auto;
 }
 
-/* Контейнери форм та щоденників */
+/* Ефект для кнопок при наведенні */
+.done-btn:hover, .save-btn:hover, .add-btn:hover, .select-meal-btn:hover {
+    background-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Контейнери форм */
 .progress-box { 
     display: flex; 
     gap: 30px; 
     flex-wrap: wrap; 
 }
 
-.form-container, 
-.history-container, 
-.diet-builder-box {
+.form-container, .history-container, .diet-builder-box {
     background: var(--card-bg); 
     padding: 30px; 
     border-radius: 20px; 
@@ -139,9 +142,7 @@ nav ul li a {
     min-width: 300px;
 }
 
-/* Поля вводу та випадаючі списки */
-input, 
-select { 
+input, select { 
     padding: 12px; 
     border: 2px solid #ede7f6; 
     border-radius: 10px; 
@@ -149,27 +150,11 @@ select {
     width: 100%; 
     box-sizing: border-box; 
     background: var(--white); 
-    color: var(--text); 
 }
 
-/* Елементи списку історії */
-#history-list { 
-    list-style: none; 
-    padding: 0; 
-}
-
-.history-item { 
-    padding: 12px; 
-    margin-bottom: 10px; 
-    border-radius: 10px; 
-    border-left: 5px solid var(--accent); 
-    background: var(--bg-light); 
-}
-
-/* Таблиця раціону та адаптивна обгортка */
+/* Таблиця */
 .table-wrapper {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     margin-top: 20px;
     border-radius: 10px;
 }
@@ -177,7 +162,6 @@ select {
 table { 
     width: 100%; 
     border-collapse: collapse; 
-    background: var(--card-bg); 
 }
 
 th { 
@@ -192,25 +176,21 @@ td {
     border-bottom: 1px solid #ede7f6; 
 }
 
-/* Вміст рецепту */
-.recipe-content {
-    padding: 15px; 
-    margin-bottom: 20px; 
-    background-color: var(--bg-light); 
-    border-radius: 10px; 
-    font-size: 0.9rem; 
-    flex-grow: 1;
+/* Футер */
+footer { 
+    background-color: var(--primary); 
+    color: white; 
+    padding: 40px 5%; 
+    text-align: center; 
+    margin-top: 50px; 
 }
 
-/* Стилі модального вікна */
+/* Модальне вікно */
 .modal {
     display: none; 
     position: fixed; 
     z-index: 1000; 
-    left: 0; 
-    top: 0;
-    width: 100%; 
-    height: 100%; 
+    left: 0; top: 0; width: 100%; height: 100%; 
     background: rgba(0,0,0,0.6);
     justify-content: center; 
     align-items: center;
@@ -223,41 +203,74 @@ td {
     text-align: center; 
     width: 90%; 
     max-width: 400px; 
-    color: var(--text);
 }
 
-/* Нижня частина сайту (футер) */
-footer { 
-    background-color: var(--primary); 
-    color: white; 
-    padding: 40px 5%; 
-    text-align: center; 
-    margin-top: 50px; 
+.close-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
 }
 
-/* Адаптація під мобільні пристрої та планшети */
-@media (max-width: 480px) {
+/* Медіа-запит для планшетів*/
+@media (max-width: 992px) {
     .section-padding {
-        padding: 20px 4%;
+        padding: 30px 3%;
     }
-    
+
+    .workout-grid, .recipes-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Медіа-запит для мобільних пристроїв */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    nav ul {
+        flex-direction: column; 
+        width: 100%;
+        padding: 0;
+        margin-top: 15px;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
     h2 {
         font-size: 1.5rem;
     }
 
-    .workout-grid, 
-    .recipes-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    p, .exercise-description {
+        font-size: 0.95rem;
     }
 
-    header {
+    .workout-grid, .recipes-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .progress-box {
         flex-direction: column;
-        gap: 10px;
-        padding: 15px;
     }
 
-    nav ul li {
-        margin: 0 10px;
+    .form-container, .history-container {
+        width: 100%;
+    }
+    
+    .video-container {
+        border-radius: 8px;
     }
 }

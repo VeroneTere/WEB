@@ -148,78 +148,78 @@
         <hr>
 
         <section id="diet" class="section-padding">
-    <header class="section-header">
-        <h2>Мій Раціон та Рецепти</h2>
-        <p>Плануйте своє харчування та відкривайте нові корисні страви.</p>
-    </header>
+            <header class="section-header">
+                <h2>Мій Раціон та Рецепти</h2>
+                <p>Плануйте своє харчування та відкривайте нові корисні страви.</p>
+            </header>
 
-    <div class="diet-builder-box">
-        <h3>Додати свою страву до плану</h3>
-        <form id="add-meal-form">
-            <select id="meal-time-select">
-                <option value="Сніданок">Сніданок</option>
-                <option value="Обід">Обід</option>
-                <option value="Вечеря">Вечеря</option>
-                <option value="Перекус">Перекус</option>
-            </select>
-            <input type="text" id="meal-name-input" placeholder="Назва страви" required>
-            <input type="number" id="meal-cal-input" placeholder="Ккал" required>
-            <button type="submit" class="add-btn">Додати в щоденник</button>
-        </form>
-    </div>
-
-    <div class="recipes-grid">
-        <article class="recipe-card">
-            <div class="recipe-tag">Сніданок</div>
-            <h3>Омлет з авокадо та шпинатом</h3>
-            <p class="cal-info">🔥 320 ккал</p>
-            <div class="recipe-content">
-                <p><strong>Інгредієнти:</strong> 2 яйця, шпинат, 1/2 авокадо.</p>
-                <p><strong>Приготування:</strong> Збийте яйця, обсмажте зі шпинатом. Додайте авокадо.</p>
+            <div class="diet-builder-box">
+                <h3>Додати свою страву до плану</h3>
+                <form id="add-meal-form">
+                    <select id="meal-time-select">
+                        <option value="Сніданок">Сніданок</option>
+                        <option value="Обід">Обід</option>
+                        <option value="Вечеря">Вечеря</option>
+                        <option value="Перекус">Перекус</option>
+                    </select>
+                    <input type="text" id="meal-name-input" placeholder="Назва страви" required>
+                    <input type="number" id="meal-cal-input" placeholder="Ккал" required>
+                    <button type="submit" class="add-btn">Додати в щоденник</button>
+                </form>
             </div>
-            <button class="select-meal-btn">Вибрати</button>
-        </article>
 
-        <article class="recipe-card">
-            <div class="recipe-tag">Обід</div>
-            <h3>Лосось з бурим рисом</h3>
-            <p class="cal-info">🔥 450 ккал</p>
-            <div class="recipe-content">
-                <p><strong>Інгредієнти:</strong> Лосось, бурий рис, броколі.</p>
-                <p><strong>Приготування:</strong> Запечіть рибу. Подавайте з рисом та броколі.</p>
+            <div class="recipes-grid">
+                <article class="recipe-card">
+                    <div class="recipe-tag">Сніданок</div>
+                    <h3>Омлет з авокадо та шпинатом</h3>
+                    <p class="cal-info">🔥 320 ккал</p>
+                    <div class="recipe-content">
+                        <p><strong>Інгредієнти:</strong> 2 яйця, шпинат, 1/2 авокадо.</p>
+                        <p><strong>Приготування:</strong> Збийте яйця, обсмажте зі шпинатом. Додайте авокадо.</p>
+                    </div>
+                    <button class="select-meal-btn">Вибрати</button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-tag">Обід</div>
+                    <h3>Лосось з бурим рисом</h3>
+                    <p class="cal-info">🔥 450 ккал</p>
+                    <div class="recipe-content">
+                        <p><strong>Інгредієнти:</strong> Лосось, бурий рис, броколі.</p>
+                        <p><strong>Приготування:</strong> Запечіть рибу. Подавайте з рисом та броколі.</p>
+                    </div>
+                    <button class="select-meal-btn">Вибрати</button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-tag">Вечеря</div>
+                    <h3>Салат з індичкою</h3>
+                    <p class="cal-info">🔥 380 ккал</p>
+                    <div class="recipe-content">
+                        <p><strong>Інгредієнти:</strong> Філе індички, кускус, томати.</p>
+                        <p><strong>Приготування:</strong> Обсмажте філе, змішайте з кускусом та овочами.</p>
+                    </div>
+                    <button class="select-meal-btn">Вибрати</button>
+                </article>
             </div>
-            <button class="select-meal-btn">Вибрати</button>
-        </article>
 
-        <article class="recipe-card">
-            <div class="recipe-tag">Вечеря</div>
-            <h3>Салат з індичкою</h3>
-            <p class="cal-info">🔥 380 ккал</p>
-            <div class="recipe-content">
-                <p><strong>Інгредієнти:</strong> Філе індички, кускус, томати.</p>
-                <p><strong>Приготування:</strong> Обсмажте філе, змішайте з кускусом та овочами.</p>
+            <div class="diet-log-container">
+                <h3>Ваш вибір на сьогодні:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Прийом їжі</th>
+                                <th>Страва</th>
+                                <th>Калорії</th>
+                                <th>Дія</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diet-table-body"></tbody>
+                    </table>
+                </div>
             </div>
-            <button class="select-meal-btn">Вибрати</button>
-        </article>
-    </div>
-
-    <div class="diet-log-container">
-        <h3>Ваш вибір на сьогодні:</h3>
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Прийом їжі</th>
-                        <th>Страва</th>
-                        <th>Калорії</th>
-                        <th>Дія</th>
-                    </tr>
-                </thead>
-                <tbody id="diet-table-body"></tbody>
-            </table>
-        </div>
-    </div>
-</section>
+        </section>
     </main>
 
     <footer>
@@ -227,7 +227,7 @@
             <p>© 2026 HealthTrack.</p>
             <div class="contacts">
                 <p><strong>Мої контакти:</strong></p>
-                <p>Email: veronika.lviv@lp.ua</p>
+                <p>Email: veronika.lviv@lpnu.ua</p>
                 <p>Telegram: @veronika_fitness</p>
             </div>
         </div>
@@ -235,7 +235,7 @@
 
     <div id="customModal" class="modal">
         <div class="modal-content">
-            <div class="success-icon">✨</div>
+            <div class="success-icon"></div>
             <h2>Чудово!</h2>
             <p id="modal-text"></p>
             <button class="close-btn">Продовжити</button>
