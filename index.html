@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack — Твій персональний трекер</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>HealthTrack</h1></div>
+        <nav>
+            <ul>
+                <li><a href="#workouts">Тренування</a></li>
+                <li><a href="#progress">Мій щоденник</a></li>
+                <li><a href="#diet">Раціон</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="workouts" class="section-padding">
+            <header class="section-header">
+                <h2>Відео-тренування</h2>
+                <p>Оберіть активність та фіксуйте результат для вашого прогресу.</p>
+            </header>
+            
+            <div class="workout-grid">
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/Nwii6_GplzU" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Ранкова руханка</h3>
+                    <div class="exercise-description">
+                        <p>Короткий комплекс для пробудження всього тіла та бадьорості.</p>
+                        <ul>
+                            <li>Тривалість: 7 хв</li>
+                            <li>Рівень: Легкий</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/4Yx1C90yVeA" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Йога: Гнучкість</h3>
+                    <div class="exercise-description">
+                        <p>Вправи на розтяжку та глибоке дихання для релаксації.</p>
+                        <ul>
+                            <li>Тривалість: 8 хв</li>
+                            <li>Рівень: Легкий</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/-z_s81UnxOA" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Пілатес: Сила</h3>
+                    <div class="exercise-description">
+                        <p>Зміцнення м'язів-стабілізаторів та покращення постави.</p>
+                        <ul>
+                            <li>Тривалість: 10 хв</li>
+                            <li>Рівень: Середній</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/JlshQl_-gp4" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Силовий комплекс</h3>
+                    <div class="exercise-description">
+                        <p>Інтенсивне тренування для спалювання калорій.</p>
+                        <ul>
+                            <li>Тривалість: 12 хв</li>
+                            <li>Рівень: Високий</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/gTTnXn6IPyU" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Глибока розтяжка</h3>
+                    <div class="exercise-description">
+                        <p>Відновлення м'язів та зняття втоми після дня.</p>
+                        <ul>
+                            <li>Тривалість: 10 хв</li>
+                            <li>Рівень: Середній</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+
+                <article class="workout-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/v7BitcNNEhk" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Зарядка на кожен день</h3>
+                    <div class="exercise-description">
+                        <p>Універсальні вправи для підтримки фізичного тонусу.</p>
+                        <ul>
+                            <li>Тривалість: 5 хв</li>
+                            <li>Рівень: Легкий</li>
+                        </ul>
+                    </div>
+                    <button class="done-btn">Тренування виконано</button>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="progress" class="section-padding">
+            <header class="section-header">
+                <h2>Щоденник прогресу</h2>
+            </header>
+            <div class="progress-box">
+                <div class="form-container">
+                    <h3>Записати показники</h3>
+                    <form id="progress-form">
+                        <input type="date" id="input-date" required>
+                        <input type="number" id="input-steps" placeholder="Кроки (напр: 10000)">
+                        <input type="number" step="0.1" id="input-weight" placeholder="Вага (кг)">
+                        <button type="submit" class="save-btn">Зберегти параметри</button>
+                    </form>
+                </div>
+
+                <div class="history-container">
+                    <h3>Виконано сьогодні та історія:</h3>
+                    <ul id="history-list">
+                        <li class="empty-msg">Записи поки відсутні...</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="diet" class="section-padding">
+    <header class="section-header">
+        <h2>Мій Раціон та Рецепти</h2>
+        <p>Плануйте своє харчування та відкривайте нові корисні страви.</p>
+    </header>
+
+    <div class="diet-builder-box">
+        <h3>Додати свою страву до плану</h3>
+        <form id="add-meal-form">
+            <select id="meal-time-select">
+                <option value="Сніданок">Сніданок</option>
+                <option value="Обід">Обід</option>
+                <option value="Вечеря">Вечеря</option>
+                <option value="Перекус">Перекус</option>
+            </select>
+            <input type="text" id="meal-name-input" placeholder="Назва страви" required>
+            <input type="number" id="meal-cal-input" placeholder="Ккал" required>
+            <button type="submit" class="add-btn">Додати в щоденник</button>
+        </form>
+    </div>
+
+    <div class="recipes-grid">
+        <article class="recipe-card">
+            <div class="recipe-tag">Сніданок</div>
+            <h3>Омлет з авокадо та шпинатом</h3>
+            <p class="cal-info">🔥 320 ккал</p>
+            <div class="recipe-content">
+                <p><strong>Інгредієнти:</strong> 2 яйця, шпинат, 1/2 авокадо.</p>
+                <p><strong>Приготування:</strong> Збийте яйця, обсмажте зі шпинатом. Додайте авокадо.</p>
+            </div>
+            <button class="select-meal-btn">Вибрати</button>
+        </article>
+
+        <article class="recipe-card">
+            <div class="recipe-tag">Обід</div>
+            <h3>Лосось з бурим рисом</h3>
+            <p class="cal-info">🔥 450 ккал</p>
+            <div class="recipe-content">
+                <p><strong>Інгредієнти:</strong> Лосось, бурий рис, броколі.</p>
+                <p><strong>Приготування:</strong> Запечіть рибу. Подавайте з рисом та броколі.</p>
+            </div>
+            <button class="select-meal-btn">Вибрати</button>
+        </article>
+
+        <article class="recipe-card">
+            <div class="recipe-tag">Вечеря</div>
+            <h3>Салат з індичкою</h3>
+            <p class="cal-info">🔥 380 ккал</p>
+            <div class="recipe-content">
+                <p><strong>Інгредієнти:</strong> Філе індички, кускус, томати.</p>
+                <p><strong>Приготування:</strong> Обсмажте філе, змішайте з кускусом та овочами.</p>
+            </div>
+            <button class="select-meal-btn">Вибрати</button>
+        </article>
+    </div>
+
+    <div class="diet-log-container">
+        <h3>Ваш вибір на сьогодні:</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Прийом їжі</th>
+                        <th>Страва</th>
+                        <th>Калорії</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody id="diet-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="footer-info">
+            <p>© 2026 HealthTrack.</p>
+            <div class="contacts">
+                <p><strong>Мої контакти:</strong></p>
+                <p>Email: veronika.lviv@lp.ua</p>
+                <p>Telegram: @veronika_fitness</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✨</div>
+            <h2>Чудово!</h2>
+            <p id="modal-text"></p>
+            <button class="close-btn">Продовжити</button>
+        </div>
+    </div>
+
+</body>
+</html>
