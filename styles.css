@@ -274,3 +274,87 @@ footer {
         border-radius: 8px;
     }
 }
+
+.details-wrapper { 
+    max-width: 900px; 
+    margin: 40px auto; 
+    background: var(--white); 
+    padding: 30px; 
+    border-radius: 20px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+.full-video { 
+    position: relative; 
+    padding-bottom: 56.25%; 
+    height: 0; 
+    margin: 20px 0; 
+}
+
+.full-video iframe { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 15px; 
+}
+
+.stats-bar { 
+    display: flex; 
+    gap: 20px; 
+    background: var(--bg-light); 
+    padding: 15px; 
+    border-radius: 10px; 
+    margin-bottom: 20px; 
+}
+
+.back-btn { 
+    display: inline-block; 
+    padding: 10px 20px; 
+    background: var(--primary); 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 10px; 
+    margin-bottom: 20px; 
+    transition: 0.3s;
+}
+
+.back-btn:hover { background-color: var(--accent); }
+
+.workout-link {
+    text-decoration: none;
+    color: var(--primary);
+    border-bottom: 2px dotted var(--accent);
+    transition: 0.3s;
+}
+
+.workout-link:hover {
+    color: var(--accent);
+    border-bottom-style: solid;
+}
+
+/* Виправлення нашарування секцій */
+main {
+    display: block;
+    overflow: hidden; /* Очищує плаваючі елементи всередині */
+}
+
+.section-padding {
+    clear: both;
+    position: relative;
+    padding: 60px 5%; /* Трохи збільшимо відступи */
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px; /* Відступ від карток до таблиці */
+}
+
+footer {
+    width: 100%;
+    position: relative;
+    clear: both;
+}
